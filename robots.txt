@@ -54,7 +54,7 @@ Allow: /*.webp$
 Crawl-delay: 1
 
 # Ubicación del sitemap
-Sitemap: https://elvistaller.surge.sh/sitemap.xml
+Sitemap: https://tallerelvis.bjzr.workers.dev/sitemap.xml
 
 # Información adicional de contacto
 # Email: elvisjosezambranoberdugo@gmail.com
