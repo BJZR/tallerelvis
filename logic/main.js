@@ -24,6 +24,37 @@
   }
   initIcons();
 
+  /* ---------- Splash ---------- */
+  var splash = $('#splash');
+  var splashInner = $('#splashInner');
+  function runSplash() {
+    if (!splash) return;
+    document.body.classList.add('splash-active');
+    var brandIcon = $('.header .brand-icon');
+    function finish() {
+      document.body.classList.remove('splash-active');
+      if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    }
+    setTimeout(function () {
+      try {
+        if (brandIcon && splashInner) {
+          var from = splashInner.getBoundingClientRect();
+          var to = brandIcon.getBoundingClientRect();
+          var dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+          var dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+          var scale = to.width / from.width;
+          splash.style.pointerEvents = 'none';
+          splashInner.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
+          splash.classList.add('hide');
+          setTimeout(finish, 1000);
+          return;
+        }
+      } catch (e) {}
+      finish();
+    }, 100);
+  }
+  runSplash();
+
   /* ---------- Theme ---------- */
   var rootEl = document.documentElement;
   var themeIcon = $('#themeIcon');
