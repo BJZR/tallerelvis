@@ -75,15 +75,19 @@
   var nav = $('#nav');
   var navBackdrop = $('#navBackdrop');
   var navToggle = $('#navToggle');
-  var menuIcon = $('#menuIcon');
+
+  function setMenuIcon(name) {
+    if (!navToggle) return;
+    navToggle.innerHTML = '<i data-lucide="' + name + '" id="menuIcon" aria-hidden="true"></i>';
+    initIcons();
+  }
 
   function openNav() {
     nav.classList.add('open');
     navBackdrop.classList.add('show');
     navToggle.setAttribute('aria-expanded', 'true');
     navToggle.setAttribute('aria-label', 'Cerrar menú');
-    if (menuIcon) menuIcon.setAttribute('data-lucide', 'x');
-    initIcons();
+    setMenuIcon('x');
     document.body.style.overflow = 'hidden';
   }
 
@@ -92,8 +96,7 @@
     navBackdrop.classList.remove('show');
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', 'Abrir menú');
-    if (menuIcon) menuIcon.setAttribute('data-lucide', 'menu');
-    initIcons();
+    setMenuIcon('menu');
     document.body.style.overflow = '';
   }
 
@@ -102,7 +105,7 @@
   });
 
   navBackdrop.addEventListener('click', closeNav);
-  $$('.nav-link', nav).forEach(function (link) {
+  $$('.nav-link, .nav-cta', nav).forEach(function (link) {
     link.addEventListener('click', closeNav);
   });
 

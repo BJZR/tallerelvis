@@ -104,9 +104,6 @@ html, body, * , *::before, *::after {
   -webkit-focus-ring-color: rgba(0,0,0,0) !important;
   tap-highlight-color: rgba(0,0,0,0) !important;
 }
-button, a, [role="button"], .btn, .icon-btn, .fab, .nav-link, .nav-cta, .indicator {
-  -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
-}
 a, button, input, textarea, select, label, summary, [role="button"],
 .btn, .icon-btn, .fab, .nav-link, .indicator, .nav-cta, .brand, .scroll-hint, .footer-legal {
   -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
@@ -388,6 +385,10 @@ button {
 
 .nav-toggle {
   display: none;
+}
+.nav-toggle [data-lucide] {
+  width: 22px;
+  height: 22px;
 }
 
 .nav-backdrop {
