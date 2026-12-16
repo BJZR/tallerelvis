@@ -1576,15 +1576,15 @@ button, a, .btn, .icon-btn, .fab, .nav-link, .nav-cta, .indicator, .brand, .scro
   position: fixed;
   inset: 0;
   z-index: 3000;
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: opacity .8s ease;
+  transition: opacity .4s ease;
 }
 .splash-inner {
-  transition: transform 2.8s cubic-bezier(.22,1,.36,1), opacity .4s ease;
+  transition: transform .8s cubic-bezier(.22,1,.36,1), opacity .25s ease;
   transform-origin: center;
   will-change: transform;
 }

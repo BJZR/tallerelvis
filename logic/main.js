@@ -19,7 +19,7 @@
         } else if (tries > 20) {
           clearInterval(timer);
         }
-      }, 250);
+      }, 300);
     }
   }
   initIcons();
@@ -46,12 +46,12 @@
           splash.style.pointerEvents = 'none';
           splashInner.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
           splash.classList.add('hide');
-          setTimeout(finish, 2800);
+          setTimeout(finish, 800);
           return;
         }
       } catch (e) {}
       finish();
-    }, 250);
+    }, 1000);
   }
   runSplash();
 
