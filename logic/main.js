@@ -46,12 +46,12 @@
           splash.style.pointerEvents = 'none';
           splashInner.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
           splash.classList.add('hide');
-          setTimeout(finish, 1000);
+          setTimeout(finish, 2800);
           return;
         }
       } catch (e) {}
       finish();
-    }, 100);
+    }, 250);
   }
   runSplash();
 
